@@ -1,8 +1,9 @@
-FROM alpine:3.23
+FROM alpine:3.25
 
-LABEL version=0.1.13
+LABEL version=0.1.15
 
-RUN apk add --update --no-cache \
+RUN     apk update && \
+        apk add --update --no-cache \
         curl \
         bat \
         neovim \
@@ -14,6 +15,8 @@ RUN apk add --update --no-cache \
         fish \
         starship \
         ffmpeg \
+        p7zip \
+        libarchive-tools \
         jq \
         sd && \
     rm -rf /var/cache/apk
